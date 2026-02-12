@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "matchhud",
+  "version": "${version}",
+  "name": "matchHUD",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "Apache-2.0",
+  "icon": "assets/matchhud/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "com.RCUTANF.matchhud.client.MatchhudDataGenerator"
+    ],
+    "client": [
+      "com.RCUTANF.matchhud.client.MatchhudClient"
+    ],
+    "main": [
+      "com.RCUTANF.matchhud.Matchhud"
+    ]
+  },
+  "mixins": [
+    "matchhud.mixins.json",
+    {
+      "config": "matchhud.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-language-kotlin": ">=${kotlin_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
